@@ -1,10 +1,15 @@
 .venv/
+.venv311/
+.venv_backup*/
 __pycache__/
 *.pyc
 .env
 .pytest_cache/
-*.db
+.vscode/
+
+data/*.db
+data/*.db-*
 *.sqlite3
+
 evidence/
 reports/
-.vscode/

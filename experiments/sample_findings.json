@@ -1,0 +1,53 @@
+[
+    {
+        "vulnerability_type": "missing_security_header",
+        "title": "Missing Content Security Policy",
+        "url": "http://127.0.0.1:3000/",
+        "severity": "low",
+        "description": "Synthetic header observation for testing.",
+        "source_tools": ["sample_fixture"],
+        "evidence": [
+            {
+                "description": "Example response without CSP.",
+                "status_code": 200,
+                "response_headers": {
+                    "Content-Type": "text/html"
+                }
+            }
+        ]
+    },
+    {
+        "vulnerability_type": "exposed_file",
+        "title": "Potential exposed training file",
+        "url": "http://127.0.0.1:3000/example-fixture.txt",
+        "severity": "medium",
+        "description": "Synthetic finding requiring verification.",
+        "source_tools": ["sample_fixture"]
+    },
+    {
+        "vulnerability_type": "outdated_component",
+        "title": "Potential outdated software component",
+        "url": "http://127.0.0.1:3000/",
+        "severity": "medium",
+        "description": "Example component version finding.",
+        "source_tools": ["sample_fixture"]
+    },
+    {
+        "vulnerability_type": "reflected_xss",
+        "title": "Potential reflected input issue",
+        "url": "http://127.0.0.1:4280/",
+        "severity": "high",
+        "description": "Synthetic XSS finding for model testing.",
+        "parameter": "example",
+        "source_tools": ["sample_fixture"]
+    },
+    {
+        "vulnerability_type": "sql_injection",
+        "title": "Potential database input issue",
+        "url": "http://127.0.0.1:4280/",
+        "severity": "high",
+        "description": "Synthetic SQL injection finding.",
+        "parameter": "example",
+        "source_tools": ["sample_fixture"]
+    }
+]
