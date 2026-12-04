@@ -1,0 +1,4 @@
+{"template-id":"sample-missing-csp","info":{"name":"Missing Content Security Policy","severity":"low","description":"Synthetic CSP observation"},"matched-at":"http://127.0.0.1:3000/"}
+{"template-id":"sample-missing-referrer","info":{"name":"Missing Referrer Policy","severity":"low","description":"Synthetic header observation"},"matched-at":"http://127.0.0.1:3000/"}
+{"template-id":"sample-exposed-file","info":{"name":"Potential exposed training file","severity":"medium","description":"Synthetic resource observation"},"matched-at":"http://127.0.0.1:3000/example-fixture.txt"}
+{"template-id":"sample-outdated-component","info":{"name":"Potential outdated component","severity":"medium","description":"Synthetic version observation"},"matched-at":"http://127.0.0.1:3000/"}
