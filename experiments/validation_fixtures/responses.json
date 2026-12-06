@@ -1,0 +1,33 @@
+
+{
+    "dataset_type": "synthetic",
+    "target": "http://127.0.0.1:3000",
+    "responses": {
+        "http://127.0.0.1:3000/": {
+            "status_code": 200,
+            "headers": {
+                "Content-Type": "text/html",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY"
+            },
+            "body": "<html><title>Training Application</title><body>Application Home</body></html>",
+            "complete": true
+        },
+        "http://127.0.0.1:3000/example-fixture.txt": {
+            "status_code": 200,
+            "headers": {
+                "Content-Type": "text/html"
+            },
+            "body": "<html><title>Training Application</title><body>Application Home</body></html>",
+            "complete": true
+        }
+    },
+    "not_found_baseline": {
+        "status_code": 200,
+        "headers": {
+            "Content-Type": "text/html"
+        },
+        "body": "<html><title>Training Application</title><body>Application Home</body></html>",
+        "complete": true
+    }
+}
