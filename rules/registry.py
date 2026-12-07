@@ -8,12 +8,30 @@ from rules.exposed_file import (
     ExposedFileRule
 )
 
+from rules.outdated_component import (
+    OutdatedComponentRule
+)
+
+from rules.reflected_xss import (
+    ReflectedXSSRule
+)
+
+from rules.sql_injection import (
+    SQLInjectionRule
+)
+
 RULE_REGISTRY = {
+
     VulnerabilityType.MISSING_HEADER:
         SecurityHeaderRule(),
     VulnerabilityType.EXPOSED_FILE:
-        ExposedFileRule()
-
+        ExposedFileRule(),
+    VulnerabilityType.OUTDATED_COMPONENT:
+        OutdatedComponentRule(),
+    VulnerabilityType.XSS:
+        ReflectedXSSRule(),
+    VulnerabilityType.SQL_INJECTION:
+        SQLInjectionRule()
 }
 
 def get_rule(

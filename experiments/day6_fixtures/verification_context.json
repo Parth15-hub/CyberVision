@@ -1,0 +1,108 @@
+{
+    "dataset_type": "synthetic",
+    "target": "http://127.0.0.1:3000",
+
+    "component_evidence": {
+
+        "Affected training component": {
+            "url": "http://127.0.0.1:3000/",
+            "component": "training-library",
+            "installed_version": "1.0.0",
+            "independently_reviewed": true,
+            "advisory": {
+                "id": "SYNTHETIC-001",
+                "component": "training-library",
+                "trusted": true,
+                "affected_versions": ["1.0.0", "1.1.0"],
+                "unaffected_versions": ["2.0.0"]
+            }
+        },
+
+        "Unaffected training component": {
+            "url": "http://127.0.0.1:3000/",
+            "component": "training-library",
+            "installed_version": "2.0.0",
+            "independently_reviewed": true,
+            "advisory": {
+                "id": "SYNTHETIC-001",
+                "component": "training-library",
+                "trusted": true,
+                "affected_versions": ["1.0.0", "1.1.0"],
+                "unaffected_versions": ["2.0.0"]
+            }
+        },
+
+        "Unknown training component version": {
+            "url": "http://127.0.0.1:3000/",
+            "component": "training-library",
+            "installed_version": null,
+            "independently_reviewed": false
+        }
+    },
+
+    "xss_evidence": {
+
+        "Reviewed XSS positive case": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_input",
+            "complete": true,
+            "independently_reviewed": true,
+            "supports_claim": true,
+            "contradicts_claim": false,
+            "observation": "Synthetic positive laboratory annotation."
+        },
+
+        "Reviewed XSS negative case": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_input",
+            "complete": true,
+            "independently_reviewed": true,
+            "supports_claim": false,
+            "contradicts_claim": true,
+            "observation": "Synthetic negative laboratory annotation."
+        },
+
+        "Incomplete XSS evidence": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_input",
+            "complete": false,
+            "independently_reviewed": false,
+            "supports_claim": false,
+            "contradicts_claim": false,
+            "observation": "Insufficient synthetic evidence."
+        }
+    },
+
+    "sqli_evidence": {
+
+        "Reviewed SQL injection positive case": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_id",
+            "complete": true,
+            "independently_reviewed": true,
+            "supports_claim": true,
+            "contradicts_claim": false,
+            "observation": "Synthetic positive database-security annotation."
+        },
+
+        "Reviewed SQL injection negative case": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_id",
+            "complete": true,
+            "independently_reviewed": true,
+            "supports_claim": false,
+            "contradicts_claim": true,
+            "observation": "Synthetic negative database-security annotation."
+        },
+
+        "Incomplete SQL injection evidence": {
+            "url": "http://127.0.0.1:3000/",
+            "parameter": "fixture_id",
+            "complete": false,
+            "independently_reviewed": false,
+            "supports_claim": false,
+            "contradicts_claim": false,
+            "observation": "Insufficient synthetic database evidence."
+        }
+    }
+}

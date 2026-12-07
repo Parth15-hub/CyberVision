@@ -1,0 +1,62 @@
+[
+    {
+        "title": "Affected training component",
+        "vulnerability_type": "outdated_component",
+        "url": "http://127.0.0.1:3000/",
+        "severity": "medium"
+    },
+    {
+        "title": "Unaffected training component",
+        "vulnerability_type": "outdated_component",
+        "url": "http://127.0.0.1:3000/",
+        "severity": "medium"
+    },
+    {
+        "title": "Unknown training component version",
+        "vulnerability_type": "outdated_component",
+        "url": "http://127.0.0.1:3000/",
+        "severity": "medium"
+    },
+    {
+        "title": "Reviewed XSS positive case",
+        "vulnerability_type": "reflected_xss",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_input",
+        "severity": "high"
+    },
+    {
+        "title": "Reviewed XSS negative case",
+        "vulnerability_type": "reflected_xss",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_input",
+        "severity": "high"
+    },
+    {
+        "title": "Incomplete XSS evidence",
+        "vulnerability_type": "reflected_xss",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_input",
+        "severity": "high"
+    },
+    {
+        "title": "Reviewed SQL injection positive case",
+        "vulnerability_type": "sql_injection",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_id",
+        "severity": "high"
+    },
+    {
+        "title": "Reviewed SQL injection negative case",
+        "vulnerability_type": "sql_injection",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_id",
+        "severity": "high"
+    },
+    {
+        "title": "Incomplete SQL injection evidence",
+        "vulnerability_type": "sql_injection",
+        "url": "http://127.0.0.1:3000/",
+        "parameter": "fixture_id",
+        "severity": "high"
+    }
+]
