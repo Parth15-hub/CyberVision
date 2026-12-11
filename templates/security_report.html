@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>CyberVision Security Assessment</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 25px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        h2 {
+            color: #0e7490;
+            margin-top: 30px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .notice {
+            padding: 15px;
+            background: #f1f5f9;
+            border-left: 4px solid #0891b2;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            text-align: left;
+            padding: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        .confirmed {
+            color: #166534;
+        }
+
+        .unconfirmed {
+            color: #991b1b;
+        }
+
+        .likely {
+            color: #92400e;
+        }
+
+        footer {
+            border-top: 1px solid #cbd5e1;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>CyberVision</h1>
+
+    <p>Rules Before Reasoning</p>
+
+    <p>Security Evidence Assessment Report</p>
+
+</header>
+
+<div class="notice">
+
+    <strong>Scope and limitations:</strong>
+
+    This report describes the selected assessment dataset.
+
+    Synthetic fixture results do not establish the security
+    status of a live website. LLM assessments are advisory.
+
+    Priority scores are not official CVSS scores.
+
+</div>
+
+<h2>1. Assessment Information</h2>
+
+<table>
+
+    <tr>
+        <th>Run ID</th>
+        <td>{{ run_id }}</td>
+    </tr>
+
+    <tr>
+        <th>Target identifier</th>
+        <td>{{ target }}</td>
+    </tr>
+
+    <tr>
+        <th>Verification mode</th>
+        <td>{{ mode }}</td>
+    </tr>
+
+    <tr>
+        <th>Dataset type</th>
+        <td>{{ dataset_type }}</td>
+    </tr>
+
+    <tr>
+        <th>Generated at</th>
+        <td>{{ generated_at }}</td>
+    </tr>
+
+</table>
+
+<h2>2. Executive Summary</h2>
+
+<table>
+
+    {% for name, value in summary.items() %}
+
+    <tr>
+        <th>{{ name }}</th>
+        <td>{{ value }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>3. Prioritized Findings</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Finding</th>
+            <th>Original Severity</th>
+            <th>Verdict</th>
+            <th>Priority Score</th>
+            <th>Decision Source</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in findings %}
+
+        <tr>
+
+            <td>{{ item.title }}</td>
+
+            <td>{{ item.original_severity }}</td>
+
+            <td class="{{ item.verdict_status }}">
+                {{ item.verdict_status }}
+            </td>
+
+            <td>{{ item.final_score }}</td>
+
+            <td>{{ item.decision_source }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<h2>4. Verification Evidence</h2>
+
+{% for item in findings %}
+
+<h3>{{ loop.index }}. {{ item.title }}</h3>
+
+<p>{{ item.explanation }}</p>
+
+<p>
+    <strong>Manual review:</strong>
+
+    {{ "Required" if item.requires_manual_review
+       else "Not flagged by this prototype" }}
+</p>
+
+{% endfor %}
+
+<h2>5. Recommendations</h2>
+
+<ul>
+
+    <li>
+        Review confirmed findings against independently
+        collected and authorized evidence before remediation.
+    </li>
+
+    <li>
+        Retain unresolved findings for manual investigation.
+    </li>
+
+    <li>
+        Preserve the source evidence and assessment scope.
+    </li>
+
+    <li>
+        Repeat verification following approved corrective action.
+    </li>
+
+    <li>
+        Do not interpret synthetic observations as live
+        vulnerability discoveries.
+    </li>
+
+</ul>
+
+<footer>
+
+    CyberVision Research Prototype |
+    Automated Security Evidence Assessment
+
+</footer>
+
+</body>
+</html>

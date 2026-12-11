@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CyberVision | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/static/css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            CYBER<span>VISION</span>
+        </div>
+
+        <p class="subtitle">
+            Rules Before Reasoning
+        </p>
+
+        <p class="nav-title">WORKSPACE</p>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#scan">New Assessment</a>
+            <a href="#history">Scan History</a>
+            <a href="#findings">Findings</a>
+            <a href="#reports">Reports</a>
+            <a href="/docs" target="_blank"
+               rel="noopener">API Documentation</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>CyberVision v1.0</p>
+            <p>Local Research Prototype</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header>
+
+            <div>
+                <h1>Security Overview</h1>
+
+                <p class="muted">
+                    Multi-Agent Vulnerability Evidence Assessment
+                </p>
+            </div>
+
+            <span id="health" class="status">
+                Checking backend...
+            </span>
+
+        </header>
+
+        <div class="notice">
+            Offline synthetic laboratory assessment.
+            Mock LLM reviews are not real API calls.
+        </div>
+
+        <section class="panel" id="scan">
+
+            <h2>New Assessment</h2>
+
+            <div class="controls">
+
+                <div>
+                    <label for="lab">Laboratory</label>
+
+                    <select id="lab">
+                        <option value="juice_shop">
+                            OWASP Juice Shop - Fixture
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="mode">Verification Mode</label>
+
+                    <select id="mode">
+
+                        <option value="M3">
+                            M3 - Hybrid
+                        </option>
+
+                        <option value="M0">
+                            M0 - Raw Scanner
+                        </option>
+
+                        <option value="M1">
+                            M1 - Rules Only
+                        </option>
+
+                        <option value="M2">
+                            M2 - LLM Only
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="startScan">
+                    Start Scan
+                </button>
+
+            </div>
+
+            <p id="scanMessage" class="muted"
+               role="status"></p>
+
+        </section>
+
+        <section class="stats" id="overview">
+
+            <article class="stat">
+                <p>Total Findings</p>
+                <strong id="totalFindings">0</strong>
+            </article>
+
+            <article class="stat">
+                <p>Confirmed</p>
+                <strong id="confirmed" class="green">
+                    0
+                </strong>
+            </article>
+
+            <article class="stat">
+                <p>Refuted</p>
+                <strong id="refuted" class="red">
+                    0
+                </strong>
+            </article>
+
+            <article class="stat">
+                <p>Unresolved</p>
+                <strong id="unresolved" class="yellow">
+                    0
+                </strong>
+            </article>
+
+            <article class="stat">
+                <p>LLM Reviews</p>
+                <strong id="llmCalls" class="purple">
+                    -
+                </strong>
+            </article>
+
+            <article class="stat">
+                <p>Estimated API Cost</p>
+                <strong id="apiCost">$0.00</strong>
+            </article>
+
+        </section>
+
+        <div class="dashboard-grid">
+
+            <section class="panel">
+
+                <h2>Risk Distribution</h2>
+
+                <div class="chart-container">
+
+                    <div id="riskChart" class="donut">
+
+                        <div class="donut-hole">
+
+                            <strong id="riskTotal">
+                                0
+                            </strong>
+
+                            <span>Assessments</span>
+
+                        </div>
+
+                    </div>
+
+                    <div id="riskLegend"></div>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Verification Coverage</h2>
+
+                <label>Deterministic decisions</label>
+
+                <div class="progress">
+                    <div id="ruleBar"></div>
+                </div>
+
+                <p id="ruleCoverage">0%</p>
+
+                <label>LLM review attempts</label>
+
+                <div class="progress">
+                    <div id="llmBar"
+                         class="purple-bar"></div>
+                </div>
+
+                <p id="llmCoverage">-</p>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Agent Execution Workflow</h2>
+
+            <div id="pipeline" class="pipeline">
+
+                <div data-node="recon">Recon</div>
+
+                <div data-node="scanning">Scanning</div>
+
+                <div data-node="validation">Validation</div>
+
+                <div data-node="risk">Risk</div>
+
+                <div data-node="reporting">Reporting</div>
+
+                <div data-node="finalize">Finalize</div>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="findings">
+
+            <div class="section-header">
+
+                <h2>Prioritized Findings</h2>
+
+                <input id="search"
+                       type="search"
+                       placeholder="Search findings...">
+
+                <select id="filter">
+
+                    <option value="all">
+                        All verdicts
+                    </option>
+
+                    <option value="confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="unconfirmed">
+                        Unconfirmed
+                    </option>
+
+                    <option value="likely">
+                        Unresolved
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Finding</th>
+                            <th>Severity</th>
+                            <th>Verdict</th>
+                            <th>Source</th>
+                            <th>Risk Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="findingsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="history">
+
+            <div class="section-header">
+
+                <h2>Scan History</h2>
+
+                <button id="refreshHistory"
+                        class="secondary">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Run ID</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="reports">
+
+            <h2>Security Assessment Reports</h2>
+
+            <p class="muted" id="reportInfo">
+                Select or execute an assessment.
+            </p>
+
+            <div class="report-buttons">
+
+                <button id="htmlReport" disabled>
+                    Download HTML
+                </button>
+
+                <button id="pdfReport" disabled>
+                    Download PDF
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            CyberVision | Rules Before Reasoning |
+            Authorized Security Research
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>

@@ -35,7 +35,7 @@ def health():
     return HealthResponse(
         status="healthy",
         application="CyberVision",
-        version="0.9.0",
+        version="1.0.0",
         database="connected"
     )
 

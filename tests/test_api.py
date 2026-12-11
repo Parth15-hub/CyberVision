@@ -23,6 +23,7 @@ def client(monkeypatch, tmp_path):
         "workflow.nodes",
         "agents.risk_agent",
         "agents.validation_agent",
+        "agents.reporting_agent",
         "services.evidence_service"
     ]
 
@@ -36,6 +37,25 @@ def client(monkeypatch, tmp_path):
             module,
             "EVIDENCE_DIR",
             tmp_path / "evidence"
+        )
+
+    # Day 10: Isolate generated reports
+
+    report_modules = [
+        "agents.reporting_agent",
+        "api.routes.reports"
+    ]
+
+    for module_name in report_modules:
+
+        module = importlib.import_module(
+            module_name
+        )
+
+        monkeypatch.setattr(
+            module,
+            "REPORTS_DIR",
+            tmp_path / "reports"
         )
 
     with TestClient(app) as test_client:
@@ -250,11 +270,14 @@ def test_scan_workflow(client, completed_scan):
 
     assert response.status_code == 200
 
+    # Day 10: Updated six-node workflow
+
     assert response.json()["visited_nodes"] == [
         "recon",
         "scanning",
         "validation",
         "risk",
+        "reporting",
         "finalize"
     ]
 

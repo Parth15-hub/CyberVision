@@ -143,6 +143,7 @@ def test_graph_execution(isolated_environment):
         "scanning",
         "validation",
         "risk",
+        "reporting",
         "finalize"
     ]
 

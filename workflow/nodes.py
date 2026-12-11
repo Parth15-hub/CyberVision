@@ -1,6 +1,5 @@
-
 import json
-
+from agents.reporting_agent import reporting_agent
 from app.config import (
     BASE_DIR,
     EVIDENCE_DIR
@@ -285,6 +284,24 @@ def finalize_node(graph_state: GraphState) -> dict:
 
         scan.errors.append(str(error))
         scan.run.status = "failed"
+
+    return {
+        "scan": scan,
+        "visited_nodes": visited
+    }
+
+def reporting_node(
+    graph_state: GraphState
+) -> dict:
+
+    scan = reporting_agent(
+        graph_state["scan"]
+    )
+
+    visited = [
+        *graph_state["visited_nodes"],
+        "reporting"
+    ]
 
     return {
         "scan": scan,
